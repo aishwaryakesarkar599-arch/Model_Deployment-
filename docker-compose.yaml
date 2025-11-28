@@ -1,0 +1,28 @@
+version: "3.8"
+
+services:
+  backend:
+    build: ./backend
+    image: backend:local
+    ports:
+      - "5000:5000"
+
+  frontend:
+    build: ./frontend
+    image: frontend:local
+    ports:
+      - "8080:5000"
+    depends_on:
+      - backend
+
+  users:
+    build: ./users
+    image: users:local
+    ports:
+      - "5001:5001"
+
+  items:
+    build: ./items
+    image: items:local
+    ports:
+      - "5002:5002"
